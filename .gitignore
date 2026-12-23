@@ -1,0 +1,6 @@
+node_modules/
+.playground-home/
+.tmp/
+.npm-cache/
+*.zip
+*.log

@@ -1,0 +1,483 @@
+# Copyright (C) 2026 Ava Shop
+# This file is distributed under the GNU GPL v2 or later.
+msgid ""
+msgstr "Project-Id-Version: Ava Shop 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12T20:31:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: scripts/extract-strings.mjs\n"
+"X-Domain: ava-shop\n"
+"Language: en_US\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: wp-content/themes/ava-shop/comments.php:27
+msgid "%s دیدگاه"
+msgid_plural "%s دیدگاه"
+msgstr[0] "%s Comment"
+msgstr[1] "%s Comments"
+
+#: wp-content/themes/ava-shop/front-page.php:124
+msgid "%s کالا"
+msgstr "%s Products"
+
+#: wp-content/themes/ava-shop/search.php:33
+msgid "%s مورد پیدا شد."
+msgstr "%s results found."
+
+#: wp-content/themes/ava-shop/footer.php:64
+msgid "© %1$s تمامی حقوق برای %2$s محفوظ است."
+msgstr "© %1$s All rights reserved by %2$s."
+
+#: wp-content/themes/ava-shop/front-page.php:54
+msgid "۷ روز ضمانت بازگشت"
+msgstr "7-day return guarantee"
+
+#: wp-content/themes/ava-shop/inc/setup.php:136
+msgid "ابزارک‌های پایین صفحه."
+msgstr "Footer widgets."
+
+#: wp-content/themes/ava-shop/template-parts/content/content.php:27
+msgid "ادامه مطلب"
+msgstr "Continue reading"
+
+#: wp-content/themes/ava-shop/front-page.php:53
+msgid "ارسال ۲۴ ساعته"
+msgstr "24-hour dispatch"
+
+#: wp-content/themes/ava-shop/inc/woocommerce.php:156
+msgid "ارسال به سراسر کشور"
+msgstr "Nationwide shipping"
+
+#: wp-content/themes/ava-shop/comments.php:66
+msgid "ارسال دیدگاه"
+msgstr "Post Comment"
+
+#: wp-content/themes/ava-shop/inc/woocommerce.php:259
+msgid "ارسال رایگان برای خرید بالای ۲ میلیون تومان"
+msgstr "Free shipping on orders over 2 million tomans"
+
+#: wp-content/themes/ava-shop/front-page.php:194 wp-content/themes/ava-shop/inc/woocommerce.php:155
+msgid "ارسال سریع"
+msgstr "Fast shipping"
+
+#: wp-content/themes/ava-shop/front-page.php:15 wp-content/themes/ava-shop/inc/customizer.php:120
+msgid "ارسال سریع به سراسر ایران"
+msgstr "Fast shipping across Iran"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:193
+msgid "اطلاعات تماس"
+msgstr "Contact information"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:249
+msgid "اگر خالی بماند، نام سایت به‌همراه سال جاری نمایش داده می‌شود."
+msgstr "If left empty, the site name and the current year will be shown."
+
+#: wp-content/themes/ava-shop/inc/template-tags.php:336
+msgid "انتخاب زبان"
+msgstr "Select language"
+
+#: wp-content/themes/ava-shop/front-page.php:219
+msgid "اولین خریدت را با تخفیف شروع کن"
+msgstr "Start your first purchase with a discount"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:200
+msgid "ایمیل"
+msgstr "Email"
+
+#: wp-content/themes/ava-shop/404.php:16
+msgid "این صفحه پیدا نشد"
+msgstr "This page could not be found"
+
+#: wp-content/themes/ava-shop/template-parts/content/content-none.php:17
+msgid "اینجا هنوز محتوایی منتشر نشده است. کمی بعد دوباره سر بزنید."
+msgstr "No content has been published here yet. Please check back soon."
+
+#: wp-content/themes/ava-shop/header.php:51
+msgid "اینستاگرام"
+msgstr "Instagram"
+
+#: wp-content/themes/ava-shop/front-page.php:220
+msgid "با عضویت در خبرنامه، کد تخفیف ۱۰٪ برای سفارش نخست دریافت می‌کنی."
+msgstr "Subscribe to the newsletter and get a 10% discount code for your first order."
+
+#: wp-content/themes/ava-shop/front-page.php:204 wp-content/themes/ava-shop/inc/woocommerce.php:165
+msgid "بازگشت آسان"
+msgstr "Easy returns"
+
+#: wp-content/themes/ava-shop/404.php:25
+msgid "بازگشت به صفحه اصلی"
+msgstr "Back to home page"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:112
+msgid "بخش هیرو صفحه اصلی"
+msgstr "Homepage hero section"
+
+#: wp-content/themes/ava-shop/template-parts/content/content-none.php:14
+msgid "برای عبارت جست‌وجوشده نتیجه‌ای نداشتیم. عبارت دیگری را امتحان کنید یا از دسته‌بندی‌ها استفاده کنید."
+msgstr "We found no results for your search. Try another term or browse the categories."
+
+#: wp-content/themes/ava-shop/inc/customizer.php:119
+msgid "برچسب کوچک بالای عنوان"
+msgstr "Small label above the title"
+
+#: wp-content/themes/ava-shop/inc/enqueue.php:79
+msgid "بستن"
+msgstr "Close"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:233
+msgid "پایین صفحه"
+msgstr "Footer"
+
+#: wp-content/themes/ava-shop/inc/setup.php:134
+msgid "پایین صفحه — ستون %d"
+msgstr "Footer — Column %d"
+
+#: wp-content/themes/ava-shop/front-page.php:52 wp-content/themes/ava-shop/front-page.php:199
+msgid "پرداخت امن"
+msgstr "Secure payment"
+
+#: wp-content/themes/ava-shop/inc/woocommerce.php:161
+msgid "پرداخت امن و مطمئن"
+msgstr "Safe and secure payment"
+
+#: wp-content/themes/ava-shop/inc/woocommerce.php:261
+msgid "پشتیبانی ۹ صبح تا ۹ شب"
+msgstr "Support from 9 AM to 9 PM"
+
+#: wp-content/themes/ava-shop/front-page.php:209
+msgid "پشتیبانی واقعی"
+msgstr "Real support"
+
+#: wp-content/themes/ava-shop/front-page.php:140
+msgid "پیشنهاد ویژه آوا"
+msgstr "Ava Special Offer"
+
+#: wp-content/themes/ava-shop/inc/woocommerce.php:166
+msgid "تا ۷ روز پس از خرید"
+msgstr "Up to 7 days after purchase"
+
+#: wp-content/themes/ava-shop/front-page.php:205
+msgid "تا ۷ روز پس از دریافت، بدون پرسش و پاسخ اضافه."
+msgstr "Up to 7 days after delivery, no questions asked."
+
+#: wp-content/themes/ava-shop/inc/template-tags.php:213
+msgid "تازه‌تر"
+msgstr "Newer"
+
+#: wp-content/themes/ava-shop/front-page.php:165
+msgid "تازه‌ترین نوشته‌ها"
+msgstr "Latest posts"
+
+#: wp-content/themes/ava-shop/front-page.php:153
+msgid "تخفیف‌دارها"
+msgstr "On sale"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:180
+msgid "تصویر هیرو"
+msgstr "Hero image"
+
+#: wp-content/themes/ava-shop/front-page.php:74
+msgid "تصویر هیرو را از سازگارساز اضافه کنید"
+msgstr "Add a hero image from the Customizer"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:199
+msgid "تلفن"
+msgstr "Phone"
+
+#: wp-content/themes/ava-shop/header.php:56
+msgid "تلگرام"
+msgstr "Telegram"
+
+#: wp-content/themes/ava-shop/front-page.php:20 wp-content/themes/ava-shop/inc/customizer.php:141
+msgid "تماس با ما"
+msgstr "Contact us"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:127
+msgid "توضیح هیرو"
+msgstr "Hero description"
+
+#: wp-content/themes/ava-shop/header.php:94 wp-content/themes/ava-shop/inc/enqueue.php:80 wp-content/themes/ava-shop/searchform.php:28
+msgid "جست‌وجو"
+msgstr "Search"
+
+#: wp-content/themes/ava-shop/searchform.php:14
+msgid "جست‌وجو در سایت"
+msgstr "Search the site"
+
+#: wp-content/themes/ava-shop/template-parts/content/content-none.php:11
+msgid "چیزی پیدا نشد"
+msgstr "Nothing found"
+
+#: wp-content/themes/ava-shop/inc/woocommerce.php:128
+msgid "حراج"
+msgstr "Sale"
+
+#: wp-content/themes/ava-shop/header.php:104
+msgid "حساب کاربری"
+msgstr "My account"
+
+#: wp-content/themes/ava-shop/inc/template-tags.php:231
+msgid "خانه"
+msgstr "Home"
+
+#: wp-content/themes/ava-shop/inc/woocommerce.php:160
+msgid "خرید امن"
+msgstr "Secure shopping"
+
+#: wp-content/themes/ava-shop/front-page.php:99
+msgid "خرید بر اساس دسته‌بندی"
+msgstr "Shop by category"
+
+#: wp-content/themes/ava-shop/inc/setup.php:110
+msgid "در برگه‌های وبلاگ و نوشته‌ها نمایش داده می‌شود."
+msgstr "Displayed on blog and post pages."
+
+#: wp-content/themes/ava-shop/inc/setup.php:122
+msgid "در برگه‌های ووکامرس نمایش داده می‌شود."
+msgstr "Displayed on WooCommerce pages."
+
+#: wp-content/themes/ava-shop/front-page.php:200
+msgid "درگاه بانکی معتبر و رمزنگاری کامل اطلاعات."
+msgstr "Trusted payment gateway with full data encryption."
+
+#: wp-content/themes/ava-shop/comments.php:68
+msgid "دیدگاه"
+msgstr "Comment"
+
+#: wp-content/themes/ava-shop/comments.php:62
+msgid "دیدگاه خود را بنویسید"
+msgstr "Leave a comment"
+
+#: wp-content/themes/ava-shop/comments.php:55
+msgid "دیدگاه‌ها برای این نوشته بسته شده است."
+msgstr "Comments are closed for this post."
+
+#: wp-content/themes/ava-shop/comments.php:49
+msgid "دیدگاه‌های بعدی"
+msgstr "Newer comments"
+
+#: wp-content/themes/ava-shop/comments.php:48
+msgid "دیدگاه‌های پیشین"
+msgstr "Older comments"
+
+#: wp-content/themes/ava-shop/404.php:29
+msgid "رفتن به فروشگاه"
+msgstr "Go to the shop"
+
+#: wp-content/themes/ava-shop/header.php:21
+msgid "رفتن به محتوای اصلی"
+msgstr "Skip to main content"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:67
+msgid "رنگ تأکیدی"
+msgstr "Accent color"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:50
+msgid "رنگ تأکیدی، اعداد فارسی و هدر چسبان."
+msgstr "Accent color, Persian numerals and a sticky header."
+
+#: wp-content/themes/ava-shop/front-page.php:16 wp-content/themes/ava-shop/inc/customizer.php:124
+msgid "ساده بخر، راحت بپوش"
+msgstr "Shop simply, wear comfortably"
+
+#: wp-content/themes/ava-shop/sidebar.php:14
+msgid "ستون کنار"
+msgstr "Sidebar"
+
+#: wp-content/themes/ava-shop/sidebar-shop.php:18
+msgid "ستون کنار فروشگاه"
+msgstr "Shop sidebar"
+
+#: wp-content/themes/ava-shop/inc/setup.php:120
+msgid "ستون کنارِ فروشگاه"
+msgstr "Shop sidebar"
+
+#: wp-content/themes/ava-shop/inc/setup.php:108
+msgid "ستون کنارِ وبلاگ"
+msgstr "Blog sidebar"
+
+#: wp-content/themes/ava-shop/front-page.php:195
+msgid "سفارش‌های ثبت‌شده تا ساعت ۱۴، همان روز ارسال می‌شوند."
+msgstr "Orders placed before 2 PM are shipped the same day."
+
+#: wp-content/themes/ava-shop/front-page.php:223
+msgid "شروع خرید"
+msgstr "Start shopping"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:204
+msgid "شماره واتس‌اپ (با کد کشور)"
+msgstr "WhatsApp number (with country code)"
+
+#: wp-content/themes/ava-shop/inc/template-tags.php:264
+msgid "صفحه پیدا نشد"
+msgstr "Page not found"
+
+#: wp-content/themes/ava-shop/inc/template-tags.php:215
+msgid "صفحه‌بندی نوشته‌ها"
+msgstr "Posts navigation"
+
+#: wp-content/themes/ava-shop/page.php:36 wp-content/themes/ava-shop/single.php:44
+msgid "صفحه‌ها:"
+msgstr "Pages:"
+
+#: wp-content/themes/ava-shop/inc/woocommerce.php:260
+msgid "ضمانت اصالت کالا"
+msgstr "Authenticity guarantee"
+
+#: wp-content/themes/ava-shop/footer.php:75
+msgid "طراحی‌شده با قالب %s"
+msgstr "Designed with the %s theme"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:48
+msgid "ظاهر فروشگاه آوا"
+msgstr "Ava Shop appearance"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:123
+msgid "عنوان هیرو"
+msgstr "Hero title"
+
+#: wp-content/themes/ava-shop/inc/multilingual.php:78
+msgid "قالب آوا شاپ"
+msgstr "Ava Shop theme"
+
+#: wp-content/themes/ava-shop/inc/template-tags.php:214
+msgid "قدیمی‌تر"
+msgstr "Older"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:84
+msgid "قیمت‌ها و شمارنده‌ها با ارقام ۰۱۲۳ نمایش داده می‌شوند."
+msgstr "Prices and counters are displayed with Persian digits (۰۱۲۳)."
+
+#: wp-content/themes/ava-shop/inc/enqueue.php:81
+msgid "کپی شد"
+msgstr "Copied"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:135
+msgid "لینک دکمه اصلی"
+msgstr "Primary button link"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:144
+msgid "لینک دکمه دوم"
+msgstr "Secondary button link"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:131
+msgid "متن دکمه اصلی"
+msgstr "Primary button text"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:140
+msgid "متن دکمه دوم"
+msgstr "Secondary button text"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:248
+msgid "متن کپی‌رایت"
+msgstr "Copyright text"
+
+#: wp-content/themes/ava-shop/front-page.php:17 wp-content/themes/ava-shop/inc/customizer.php:128
+msgid "مجموعه‌ای منتخب از پوشاک و اکسسوری باکیفیت؛ سفارش آنلاین، پرداخت امن و بازگشت آسان کالا."
+msgstr "A curated selection of quality clothing and accessories; order online, pay securely, and return items easily."
+
+#: wp-content/themes/ava-shop/inc/template-tags.php:272
+msgid "مسیر صفحه"
+msgstr "Breadcrumb"
+
+#: wp-content/themes/ava-shop/inc/template-tags.php:128
+msgid "مشاهده سبد خرید"
+msgstr "View cart"
+
+#: wp-content/themes/ava-shop/front-page.php:142
+msgid "مشاهده فروشگاه"
+msgstr "View shop"
+
+#: wp-content/themes/ava-shop/front-page.php:18 wp-content/themes/ava-shop/inc/customizer.php:132
+msgid "مشاهده محصولات"
+msgstr "View products"
+
+#: wp-content/themes/ava-shop/404.php:18
+msgid "ممکن است نشانی تغییر کرده باشد یا محصول موردنظر حذف شده باشد. می‌توانید از جست‌وجو استفاده کنید یا به فروشگاه برگردید."
+msgstr "The address may have changed, or the product may have been removed. You can use the search or go back to the shop."
+
+#: wp-content/themes/ava-shop/inc/enqueue.php:78
+msgid "منو"
+msgstr "Menu"
+
+#: wp-content/themes/ava-shop/header.php:82 wp-content/themes/ava-shop/inc/setup.php:52
+msgid "منوی اصلی"
+msgstr "Primary menu"
+
+#: wp-content/themes/ava-shop/footer.php:44 wp-content/themes/ava-shop/inc/setup.php:53
+msgid "منوی پایین صفحه"
+msgstr "Footer menu"
+
+#: wp-content/themes/ava-shop/searchform.php:17
+msgid "نام محصول یا نوشته را بنویسید…"
+msgstr "Enter a product or post name…"
+
+#: wp-content/themes/ava-shop/inc/woocommerce.php:139 wp-content/themes/ava-shop/inc/woocommerce.php:228
+msgid "ناموجود"
+msgstr "Out of stock"
+
+#: wp-content/themes/ava-shop/inc/template-tags.php:262
+msgid "نتایج جست‌وجو"
+msgstr "Search results"
+
+#: wp-content/themes/ava-shop/search.php:20
+msgid "نتایج جست‌وجو برای: %s"
+msgstr "Search results for: %s"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:201
+msgid "نشانی"
+msgstr "Address"
+
+#: wp-content/themes/ava-shop/comments.php:65
+msgid "نشانی ایمیل شما منتشر نمی‌شود."
+msgstr "Your email address will not be published."
+
+#: wp-content/themes/ava-shop/inc/customizer.php:202
+msgid "نشانی اینستاگرام (URL)"
+msgstr "Instagram URL"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:203
+msgid "نشانی تلگرام (URL)"
+msgstr "Telegram URL"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:83
+msgid "نمایش اعداد فارسی در نسخه فارسی"
+msgstr "Show Persian numerals in the Persian version"
+
+#: wp-content/themes/ava-shop/header.php:75
+msgid "نمایش منو"
+msgstr "Show menu"
+
+#: wp-content/themes/ava-shop/inc/template-tags.php:178
+msgid "نوشتهٔ"
+msgstr "Post"
+
+#: wp-content/themes/ava-shop/single.php:60
+msgid "نوشته بعدی"
+msgstr "Next post"
+
+#: wp-content/themes/ava-shop/single.php:59
+msgid "نوشته پیشین"
+msgstr "Previous post"
+
+#: wp-content/themes/ava-shop/header.php:61
+msgid "واتس‌اپ"
+msgstr "WhatsApp"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:100
+msgid "هدر چسبان هنگام اسکرول"
+msgstr "Sticky header on scroll"
+
+#: wp-content/themes/ava-shop/front-page.php:210
+msgid "هر روز از ۹ صبح تا ۹ شب، پاسخ‌گوی شما هستیم."
+msgstr "We are here for you every day from 9 AM to 9 PM."
+
+#: wp-content/themes/ava-shop/front-page.php:101
+msgid "همه محصولات"
+msgstr "All products"
+
+#: wp-content/themes/ava-shop/inc/customizer.php:265
+msgid "یادداشت کوتاه پایین صفحه"
+msgstr "Short footer note"

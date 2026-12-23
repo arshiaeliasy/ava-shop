@@ -1,0 +1,1396 @@
+/* ==========================================================================
+   Ava Shop — استایل اصلی قالب
+   طراحی مینیمال و روشن، سازگار با RTL و LTR (ویژگی‌های منطقی CSS).
+   Minimal, light design built with CSS logical properties so the same
+   stylesheet works in both RTL and LTR.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   ۱. فونت فارسی وزیرمتن (متغیر، وزن ۱۰۰ تا ۹۰۰)
+   -------------------------------------------------------------------------- */
+@font-face {
+	font-family: "Vazirmatn";
+	src: url("../fonts/Vazirmatn-Variable.woff2") format("woff2-variations");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   ۲. متغیرهای طراحی
+   -------------------------------------------------------------------------- */
+:root {
+	--ava-accent: #2563eb;
+	--ava-accent-rgb: 37, 99, 235;
+	--ava-accent-soft: rgba(37, 99, 235, 0.1);
+	--ava-accent-dark: #1d4ed8;
+
+	--ava-base: #ffffff;
+	--ava-surface: #f6f7f9;
+	--ava-surface-2: #eef0f4;
+	--ava-border: #e6e8ec;
+	--ava-muted: #5c6470;
+	--ava-ink: #14161a;
+	--ava-success: #12805c;
+	--ava-sale: #d92d20;
+
+	--ava-radius-sm: 8px;
+	--ava-radius: 14px;
+	--ava-radius-lg: 22px;
+	--ava-pill: 999px;
+
+	--ava-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+	--ava-shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+	--ava-shadow-lg: 0 24px 60px rgba(16, 24, 40, 0.12);
+
+	--ava-container: 1200px;
+	--ava-gap: 1.5rem;
+	--ava-header-height: 76px;
+	--ava-transition: 180ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   ۳. ریست و پایه
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background-color: var(--ava-base);
+	color: var(--ava-ink);
+	font-family: "Vazirmatn", "Segoe UI", Tahoma, system-ui, sans-serif;
+	font-size: 1rem;
+	line-height: 1.85;
+	font-weight: 400;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
+}
+
+body.ava-lang-en {
+	font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 0 0 0.6em;
+	line-height: 1.35;
+	font-weight: 700;
+	color: var(--ava-ink);
+}
+
+h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem); }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.1rem; }
+
+p { margin: 0 0 1.2em; }
+
+a {
+	color: var(--ava-accent);
+	text-decoration: none;
+	transition: color var(--ava-transition);
+}
+
+a:hover,
+a:focus { color: var(--ava-accent-dark); }
+
+img,
+svg,
+video {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+figure { margin: 0; }
+
+ul,
+ol { padding-inline-start: 1.4rem; }
+
+blockquote {
+	margin: 1.5rem 0;
+	padding: 1rem 1.5rem;
+	border-inline-start: 3px solid var(--ava-accent);
+	background: var(--ava-surface);
+	border-radius: var(--ava-radius-sm);
+	color: var(--ava-muted);
+}
+
+code,
+pre,
+kbd {
+	font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+	font-size: 0.9em;
+	direction: ltr;
+	text-align: start;
+}
+
+pre {
+	background: #0f172a;
+	color: #e2e8f0;
+	padding: 1.2rem;
+	border-radius: var(--ava-radius-sm);
+	overflow: auto;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 1.5rem;
+}
+
+th,
+td {
+	padding: 0.7rem 0.9rem;
+	border: 1px solid var(--ava-border);
+	text-align: start;
+}
+
+th { background: var(--ava-surface); font-weight: 600; }
+
+hr {
+	border: 0;
+	border-top: 1px solid var(--ava-border);
+	margin: 2rem 0;
+}
+
+:focus-visible {
+	outline: 2px solid var(--ava-accent);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   ۴. ابزارهای عمومی
+   -------------------------------------------------------------------------- */
+.ava-container {
+	width: 100%;
+	max-width: var(--ava-container);
+	margin-inline: auto;
+	padding-inline: 1.25rem;
+}
+
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.ava-skip-link {
+	position: absolute;
+	inset-inline-start: -9999px;
+	top: 0;
+	z-index: 100000;
+	padding: 0.8rem 1.2rem;
+	background: var(--ava-accent);
+	color: #fff;
+	border-radius: 0 0 var(--ava-radius-sm) var(--ava-radius-sm);
+}
+
+.ava-skip-link:focus {
+	inset-inline-start: 1rem;
+	color: #fff;
+}
+
+.ava-section {
+	padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.ava-section--surface { background: var(--ava-surface); }
+
+.ava-section__header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.8rem;
+	flex-wrap: wrap;
+}
+
+.ava-section__title {
+	margin: 0;
+	font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem);
+}
+
+.ava-section__link {
+	font-weight: 600;
+	font-size: 0.95rem;
+}
+
+/* دکمه‌ها */
+.ava-button,
+.ava-shop button,
+.ava-shop input[type="submit"],
+.ava-shop .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding: 0.75rem 1.5rem;
+	border: 1px solid transparent;
+	border-radius: var(--ava-radius-sm);
+	background: var(--ava-accent);
+	color: #fff;
+	font-family: inherit;
+	font-size: 0.98rem;
+	font-weight: 600;
+	line-height: 1.4;
+	cursor: pointer;
+	transition: background var(--ava-transition), color var(--ava-transition),
+		transform var(--ava-transition), box-shadow var(--ava-transition);
+}
+
+.ava-button:hover,
+.ava-shop button:hover,
+.ava-shop input[type="submit"]:hover,
+.ava-shop .button:hover {
+	background: var(--ava-ink);
+	color: #fff;
+	transform: translateY(-1px);
+}
+
+.ava-button--lg {
+	padding: 0.95rem 2rem;
+	font-size: 1.02rem;
+	border-radius: var(--ava-radius);
+}
+
+.ava-button--ghost {
+	background: transparent;
+	color: var(--ava-ink);
+	border-color: var(--ava-border);
+}
+
+.ava-button--ghost:hover {
+	background: var(--ava-surface);
+	color: var(--ava-ink);
+}
+
+.ava-button--block { width: 100%; }
+
+/* فرم‌ها */
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+	width: 100%;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius-sm);
+	background: #fff;
+	color: var(--ava-ink);
+	font-family: inherit;
+	font-size: 1rem;
+	line-height: 1.6;
+	transition: border-color var(--ava-transition), box-shadow var(--ava-transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+	border-color: var(--ava-accent);
+	box-shadow: 0 0 0 3px var(--ava-accent-soft);
+	outline: none;
+}
+
+label {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-weight: 600;
+	font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   ۵. نوار بالایی و هدر
+   -------------------------------------------------------------------------- */
+.ava-topbar {
+	background: var(--ava-ink);
+	color: rgba(255, 255, 255, 0.85);
+	font-size: 0.85rem;
+}
+
+.ava-topbar a { color: rgba(255, 255, 255, 0.85); }
+.ava-topbar a:hover { color: #fff; }
+
+.ava-topbar__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	min-height: 40px;
+	flex-wrap: wrap;
+}
+
+.ava-topbar__contact,
+.ava-topbar__actions {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.ava-site-header {
+	position: relative;
+	z-index: 100;
+	background: var(--ava-base);
+	border-bottom: 1px solid var(--ava-border);
+}
+
+.ava-sticky-header .ava-site-header {
+	position: sticky;
+	top: 0;
+}
+
+.ava-sticky-header.ava-scrolled .ava-site-header {
+	box-shadow: var(--ava-shadow-sm);
+}
+
+.ava-header-inner {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	min-height: var(--ava-header-height);
+}
+
+.ava-site-branding { flex-shrink: 0; }
+
+.ava-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7rem;
+	color: var(--ava-ink);
+}
+
+.ava-brand:hover { color: var(--ava-accent); }
+
+.ava-brand__mark {
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	background: var(--ava-accent);
+	color: #fff;
+	font-weight: 700;
+	font-size: 1.2rem;
+}
+
+.ava-brand__text { display: flex; flex-direction: column; line-height: 1.3; }
+.ava-brand__name { font-size: 1.15rem; font-weight: 700; }
+.ava-brand__tagline { font-size: 0.78rem; color: var(--ava-muted); }
+
+.custom-logo { max-height: 46px; width: auto; }
+
+.ava-nav { margin-inline-start: auto; }
+
+.ava-menu {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ava-menu > li { position: relative; }
+
+.ava-menu a {
+	display: block;
+	padding: 0.6rem 0.85rem;
+	border-radius: var(--ava-radius-sm);
+	color: var(--ava-ink);
+	font-weight: 500;
+	font-size: 0.98rem;
+}
+
+.ava-menu a:hover,
+.ava-menu .current-menu-item > a {
+	background: var(--ava-surface);
+	color: var(--ava-accent);
+}
+
+/* زیرمنو */
+.ava-menu .sub-menu {
+	position: absolute;
+	inset-inline-start: 0;
+	top: calc(100% + 6px);
+	min-width: 220px;
+	margin: 0;
+	padding: 0.5rem;
+	list-style: none;
+	background: #fff;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+	box-shadow: var(--ava-shadow);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(6px);
+	transition: opacity var(--ava-transition), transform var(--ava-transition), visibility var(--ava-transition);
+	z-index: 20;
+}
+
+.ava-menu li:hover > .sub-menu,
+.ava-menu li:focus-within > .sub-menu {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+.ava-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-inline-start: 0.5rem;
+}
+
+.ava-icon-button {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: var(--ava-radius-sm);
+	background: transparent;
+	color: var(--ava-ink);
+	cursor: pointer;
+	transition: background var(--ava-transition), color var(--ava-transition);
+}
+
+.ava-icon-button:hover {
+	background: var(--ava-surface);
+	color: var(--ava-accent);
+}
+
+.ava-cart-link { position: relative; }
+
+.ava-cart-count {
+	position: absolute;
+	top: 2px;
+	inset-inline-end: 0;
+	min-width: 19px;
+	height: 19px;
+	padding: 0 5px;
+	display: grid;
+	place-items: center;
+	border-radius: var(--ava-pill);
+	background: var(--ava-accent);
+	color: #fff;
+	font-size: 0.7rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.ava-cart-link:hover .ava-cart-count { background: var(--ava-ink); }
+
+.ava-nav-toggle {
+	display: none;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius-sm);
+	background: #fff;
+	cursor: pointer;
+}
+
+.ava-nav-toggle__bars,
+.ava-nav-toggle__bars::before,
+.ava-nav-toggle__bars::after {
+	display: block;
+	width: 20px;
+	height: 2px;
+	margin-inline: auto;
+	background: var(--ava-ink);
+	border-radius: 2px;
+	transition: transform var(--ava-transition), opacity var(--ava-transition);
+}
+
+.ava-nav-toggle__bars { position: relative; }
+.ava-nav-toggle__bars::before,
+.ava-nav-toggle__bars::after {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+}
+
+.ava-nav-toggle__bars::before { top: -6px; }
+.ava-nav-toggle__bars::after { top: 6px; }
+
+.ava-nav-toggle[aria-expanded="true"] .ava-nav-toggle__bars { background: transparent; }
+.ava-nav-toggle[aria-expanded="true"] .ava-nav-toggle__bars::before { transform: translateY(6px) rotate(45deg); }
+.ava-nav-toggle[aria-expanded="true"] .ava-nav-toggle__bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+.ava-header-search {
+	border-top: 1px solid var(--ava-border);
+	background: var(--ava-surface);
+	padding-block: 1rem;
+}
+
+.ava-header-search[hidden] { display: none; }
+
+/* فرم جست‌وجو */
+.ava-search-form {
+	display: flex;
+	align-items: stretch;
+	gap: 0.5rem;
+	max-width: 620px;
+	margin: 0;
+}
+
+.ava-search-field {
+	flex: 1;
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+
+.ava-search-submit {
+	flex-shrink: 0;
+	padding-inline: 1.2rem;
+	border-radius: var(--ava-radius-sm);
+}
+
+/* سوییچر زبان */
+.ava-lang__list {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ava-lang__item a {
+	padding: 0.15rem 0.5rem;
+	border-radius: var(--ava-radius-sm);
+	font-size: 0.85rem;
+	font-weight: 600;
+	opacity: 0.75;
+}
+
+.ava-lang__item.is-current a,
+.ava-lang__item a:hover { opacity: 1; }
+
+.ava-lang__item.is-current a {
+	background: rgba(255, 255, 255, 0.12);
+}
+
+.ava-site-footer .ava-lang__item.is-current a,
+.ava-footer-inner .ava-lang__item.is-current a {
+	background: var(--ava-surface);
+}
+
+/* --------------------------------------------------------------------------
+   ۶. ساختار محتوا
+   -------------------------------------------------------------------------- */
+.ava-site-content { padding-block: 2rem 3rem; }
+
+.ava-layout {
+	display: grid;
+	gap: clamp(1.5rem, 3vw, 2.5rem);
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1000px) {
+	body:not(.ava-no-sidebar) .ava-layout {
+		grid-template-columns: minmax(0, 1fr) 310px;
+	}
+}
+
+.ava-primary { min-width: 0; }
+
+.ava-sidebar {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.ava-widget {
+	padding: 1.25rem;
+	background: var(--ava-surface);
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+}
+
+.ava-widget__title {
+	margin: 0 0 1rem;
+	font-size: 1.05rem;
+	padding-bottom: 0.6rem;
+	border-bottom: 1px solid var(--ava-border);
+}
+
+.ava-widget ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ava-widget li + li { margin-top: 0.5rem; }
+
+.ava-widget a { color: var(--ava-ink); font-size: 0.95rem; }
+.ava-widget a:hover { color: var(--ava-accent); }
+
+/* بردکرامب */
+.ava-breadcrumb { padding-block: 1rem 0; }
+
+.ava-breadcrumb ol {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.85rem;
+	color: var(--ava-muted);
+}
+
+.ava-breadcrumb li + li::before {
+	content: "›";
+	margin-inline-end: 0.35rem;
+	color: var(--ava-border);
+}
+
+.ava-breadcrumb a { color: var(--ava-muted); }
+.ava-breadcrumb a:hover { color: var(--ava-accent); }
+
+/* سرصفحه آرشیو */
+.ava-page-header { margin-bottom: 2rem; }
+.ava-page-title { margin: 0 0 0.4rem; }
+.ava-page-description { color: var(--ava-muted); margin: 0; }
+
+/* --------------------------------------------------------------------------
+   ۷. کارت نوشته‌ها
+   -------------------------------------------------------------------------- */
+.ava-post-grid {
+	display: grid;
+	gap: var(--ava-gap);
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.ava-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+	transition: box-shadow var(--ava-transition), transform var(--ava-transition);
+}
+
+.ava-card:hover {
+	box-shadow: var(--ava-shadow);
+	transform: translateY(-2px);
+}
+
+.ava-card__media {
+	display: block;
+	aspect-ratio: 16 / 10;
+	background: var(--ava-surface-2);
+	overflow: hidden;
+}
+
+.ava-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 320ms ease;
+}
+
+.ava-card:hover .ava-card__media img { transform: scale(1.04); }
+
+.ava-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 1.2rem;
+	flex: 1;
+}
+
+.ava-card__title {
+	margin: 0;
+	font-size: 1.1rem;
+	line-height: 1.5;
+}
+
+.ava-card__title a { color: var(--ava-ink); }
+.ava-card__title a:hover { color: var(--ava-accent); }
+
+.ava-card__excerpt {
+	color: var(--ava-muted);
+	font-size: 0.93rem;
+	margin: 0;
+}
+
+.ava-card__excerpt p { margin: 0; }
+
+.ava-card__more {
+	margin-top: auto;
+	font-weight: 600;
+	font-size: 0.92rem;
+}
+
+.ava-card__type {
+	align-self: flex-start;
+	padding: 0.15rem 0.6rem;
+	border-radius: var(--ava-pill);
+	background: var(--ava-accent-soft);
+	color: var(--ava-accent);
+	font-size: 0.75rem;
+	font-weight: 600;
+}
+
+.ava-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	color: var(--ava-muted);
+	font-size: 0.82rem;
+}
+
+.ava-meta a { color: var(--ava-muted); }
+.ava-meta a:hover { color: var(--ava-accent); }
+
+/* --------------------------------------------------------------------------
+   ۸. نوشته و برگه
+   -------------------------------------------------------------------------- */
+.ava-entry {
+	background: #fff;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+	padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.ava-entry__header { margin-bottom: 1.5rem; }
+
+.ava-entry__cats a {
+	display: inline-block;
+	margin-inline-end: 0.4rem;
+	padding: 0.15rem 0.6rem;
+	border-radius: var(--ava-pill);
+	background: var(--ava-accent-soft);
+	font-size: 0.78rem;
+	font-weight: 600;
+}
+
+.ava-entry__title { margin: 0.6rem 0; }
+
+.ava-entry__thumbnail {
+	margin-bottom: 1.75rem;
+	border-radius: var(--ava-radius);
+	overflow: hidden;
+}
+
+.ava-entry__content { font-size: 1.02rem; }
+
+.ava-entry__content > *:first-child { margin-top: 0; }
+
+.ava-entry__content img,
+.ava-entry__content .wp-block-image img {
+	border-radius: var(--ava-radius-sm);
+}
+
+.ava-entry__content h2,
+.ava-entry__content h3 { margin-top: 1.8em; }
+
+.ava-entry__footer { margin-top: 2rem; }
+
+.ava-tags a {
+	display: inline-block;
+	margin: 0.2rem 0.2rem 0.2rem 0;
+	padding: 0.2rem 0.7rem;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-pill);
+	font-size: 0.82rem;
+	color: var(--ava-muted);
+}
+
+.ava-tags a:hover { border-color: var(--ava-accent); color: var(--ava-accent); }
+
+.ava-page-links {
+	margin-top: 1.5rem;
+	font-weight: 600;
+}
+
+/* ناوبری نوشته‌ها */
+.ava-post-navigation {
+	display: grid;
+	gap: 1rem;
+	margin-top: 1.5rem;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.ava-post-navigation .nav-previous,
+.ava-post-navigation .nav-next {
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+	background: #fff;
+}
+
+.ava-post-navigation .nav-next { text-align: end; }
+
+.ava-nav-post__label {
+	display: block;
+	font-size: 0.78rem;
+	color: var(--ava-muted);
+}
+
+.ava-nav-post__title { font-weight: 600; }
+
+/* صفحه‌بندی */
+.ava-pagination,
+.woocommerce-pagination { margin-top: 2rem; }
+
+.ava-pagination .nav-links,
+.woocommerce-pagination ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ava-pagination .page-numbers,
+.woocommerce-pagination a,
+.woocommerce-pagination span {
+	display: grid;
+	place-items: center;
+	min-width: 42px;
+	height: 42px;
+	padding-inline: 0.75rem;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius-sm);
+	background: #fff;
+	color: var(--ava-ink);
+	font-weight: 600;
+}
+
+.ava-pagination .page-numbers.current,
+.woocommerce-pagination .current {
+	background: var(--ava-accent);
+	border-color: var(--ava-accent);
+	color: #fff;
+}
+
+.ava-pagination a.page-numbers:hover,
+.woocommerce-pagination a:hover {
+	border-color: var(--ava-accent);
+	color: var(--ava-accent);
+}
+
+/* --------------------------------------------------------------------------
+   ۹. دیدگاه‌ها
+   -------------------------------------------------------------------------- */
+.ava-comments {
+	margin-top: 2.5rem;
+	padding: clamp(1.25rem, 3vw, 2rem);
+	background: #fff;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+}
+
+.ava-comments__title { font-size: 1.2rem; }
+
+.ava-comment-list {
+	margin: 0 0 2rem;
+	padding: 0;
+	list-style: none;
+}
+
+.ava-comment-list .children {
+	margin: 0;
+	padding-inline-start: 1.5rem;
+	list-style: none;
+}
+
+.ava-comment-list .comment-body {
+	padding: 1rem 0;
+	border-bottom: 1px solid var(--ava-border);
+}
+
+.ava-comment-list .comment-meta {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-bottom: 0.5rem;
+	font-size: 0.85rem;
+	color: var(--ava-muted);
+}
+
+.ava-comment-list .avatar { border-radius: 50%; }
+
+.comment-form p { margin-bottom: 1rem; }
+
+.comment-form textarea {
+	min-height: 140px;
+	resize: vertical;
+}
+
+.ava-comments .comment-respond { margin-top: 2rem; }
+
+/* --------------------------------------------------------------------------
+   ۱۰. صفحه ۴۰۴ و حالت خالی
+   -------------------------------------------------------------------------- */
+.ava-404,
+.ava-no-results {
+	text-align: center;
+	padding: clamp(2rem, 6vw, 4rem) 1rem;
+	background: #fff;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+}
+
+.ava-404__code {
+	margin: 0;
+	font-size: clamp(3.5rem, 10vw, 6rem);
+	font-weight: 800;
+	line-height: 1;
+	color: var(--ava-accent);
+	opacity: 0.18;
+}
+
+.ava-404__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	justify-content: center;
+	margin-top: 1.5rem;
+}
+
+.ava-404 .ava-search-form,
+.ava-no-results .ava-search-form {
+	margin-inline: auto;
+	margin-block: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   ۱۱. صفحه اصلی: هیرو، دسته‌ها، مزیت‌ها، فراخوان
+   -------------------------------------------------------------------------- */
+.ava-hero {
+	padding-block: clamp(2.5rem, 6vw, 5rem);
+	background: linear-gradient(180deg, var(--ava-surface) 0%, var(--ava-base) 100%);
+}
+
+.ava-hero__inner {
+	display: grid;
+	gap: clamp(2rem, 4vw, 3.5rem);
+	align-items: center;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+	.ava-hero__inner { grid-template-columns: 1.05fr 0.95fr; }
+}
+
+.ava-hero__badge {
+	display: inline-block;
+	margin-bottom: 1rem;
+	padding: 0.3rem 0.9rem;
+	border-radius: var(--ava-pill);
+	background: var(--ava-accent-soft);
+	color: var(--ava-accent);
+	font-size: 0.83rem;
+	font-weight: 600;
+}
+
+.ava-hero__title {
+	margin: 0 0 1rem;
+	font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem);
+	font-weight: 800;
+	line-height: 1.25;
+}
+
+.ava-hero__subtitle {
+	max-width: 46ch;
+	color: var(--ava-muted);
+	font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+}
+
+.ava-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-block: 1.75rem;
+}
+
+.ava-hero__points {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--ava-muted);
+	font-size: 0.9rem;
+}
+
+.ava-hero__points li::before {
+	content: "✓";
+	margin-inline-end: 0.4rem;
+	color: var(--ava-success);
+	font-weight: 700;
+}
+
+.ava-hero__media img {
+	width: 100%;
+	border-radius: var(--ava-radius-lg);
+	box-shadow: var(--ava-shadow-lg);
+}
+
+.ava-hero__placeholder {
+	display: grid;
+	place-items: center;
+	gap: 0.75rem;
+	aspect-ratio: 4 / 3;
+	padding: 2rem;
+	border: 2px dashed var(--ava-border);
+	border-radius: var(--ava-radius-lg);
+	background: #fff;
+	color: var(--ava-muted);
+	text-align: center;
+	font-size: 0.9rem;
+}
+
+.ava-hero__placeholder-dot {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--ava-accent-soft);
+	border: 8px solid #fff;
+	box-shadow: var(--ava-shadow-sm);
+}
+
+/* دسته‌بندی‌ها */
+.ava-category-grid {
+	display: grid;
+	gap: var(--ava-gap);
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.ava-category-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+	color: var(--ava-ink);
+	transition: box-shadow var(--ava-transition), transform var(--ava-transition);
+}
+
+.ava-category-card:hover {
+	box-shadow: var(--ava-shadow);
+	transform: translateY(-2px);
+	color: var(--ava-accent);
+}
+
+.ava-category-card__media {
+	display: block;
+	aspect-ratio: 4 / 3;
+	background: var(--ava-surface-2);
+	overflow: hidden;
+}
+
+.ava-category-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ava-category-card__body {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 1rem 1.15rem;
+}
+
+.ava-category-card__name { font-weight: 600; }
+.ava-category-card__count { color: var(--ava-muted); font-size: 0.82rem; }
+
+/* مزیت‌ها */
+.ava-usp-grid {
+	display: grid;
+	gap: var(--ava-gap);
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.ava-usp {
+	padding: 1.5rem;
+	background: #fff;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+	text-align: center;
+}
+
+.ava-usp__icon { font-size: 1.8rem; }
+
+.ava-usp__title {
+	margin: 0.5rem 0 0.35rem;
+	font-size: 1.05rem;
+}
+
+.ava-usp__text {
+	margin: 0;
+	color: var(--ava-muted);
+	font-size: 0.92rem;
+}
+
+/* فراخوان */
+.ava-cta { padding-block: 0 4rem; }
+
+.ava-cta__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding: clamp(1.75rem, 4vw, 3rem);
+	border-radius: var(--ava-radius-lg);
+	background: var(--ava-ink);
+	color: #fff;
+}
+
+.ava-cta__title {
+	margin: 0 0 0.5rem;
+	color: #fff;
+	font-size: clamp(1.3rem, 1.1rem + 1vw, 1.9rem);
+}
+
+.ava-cta__text {
+	margin: 0;
+	color: rgba(255, 255, 255, 0.75);
+}
+
+.ava-cta .ava-button {
+	background: #fff;
+	color: var(--ava-ink);
+}
+
+.ava-cta .ava-button:hover {
+	background: var(--ava-accent);
+	color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   ۱۲. پایین صفحه
+   -------------------------------------------------------------------------- */
+.ava-footer-widgets {
+	padding-block: 3rem;
+	background: var(--ava-surface);
+	border-top: 1px solid var(--ava-border);
+}
+
+.ava-footer-widgets__grid {
+	display: grid;
+	gap: 2rem;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.ava-footer-column .ava-widget {
+	padding: 0;
+	background: transparent;
+	border: 0;
+}
+
+.ava-site-footer {
+	padding-block: 2.5rem 1.5rem;
+	background: #fff;
+	border-top: 1px solid var(--ava-border);
+}
+
+.ava-footer-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+}
+
+.ava-footer-brand { max-width: 46ch; }
+
+.ava-footer-note {
+	margin: 0.75rem 0 0;
+	color: var(--ava-muted);
+	font-size: 0.9rem;
+}
+
+.ava-footer-menu {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ava-footer-menu a {
+	color: var(--ava-ink);
+	font-size: 0.92rem;
+}
+
+.ava-footer-menu a:hover { color: var(--ava-accent); }
+
+.ava-footer-bottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin-top: 2rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--ava-border);
+	color: var(--ava-muted);
+	font-size: 0.85rem;
+}
+
+.ava-footer-bottom p { margin: 0; }
+
+.ava-credits a { color: var(--ava-muted); }
+
+/* --------------------------------------------------------------------------
+   ۱۳. واکنش‌گرایی
+   -------------------------------------------------------------------------- */
+@media (max-width: 999px) {
+	.ava-nav-toggle { display: grid; place-items: center; }
+
+	.ava-nav {
+		position: fixed;
+		inset-block: 0;
+		inset-inline-start: 0;
+		width: min(320px, 86vw);
+		margin: 0;
+		padding: 5rem 1rem 2rem;
+		background: #fff;
+		box-shadow: var(--ava-shadow-lg);
+		transform: translateX(-102%);
+		transition: transform 260ms ease;
+		overflow-y: auto;
+		z-index: 200;
+	}
+
+	[dir="rtl"] .ava-nav { transform: translateX(102%); }
+
+	.ava-nav.is-open { transform: translateX(0); }
+
+	.ava-menu {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.15rem;
+	}
+
+	.ava-menu a { padding: 0.8rem 1rem; }
+
+	.ava-menu .sub-menu {
+		position: static;
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		box-shadow: none;
+		border: 0;
+		border-inline-start: 2px solid var(--ava-border);
+		border-radius: 0;
+		padding-inline-start: 0.75rem;
+		margin-inline-start: 0.75rem;
+		display: none;
+	}
+
+	.ava-menu li.is-open > .sub-menu { display: block; }
+
+	body.ava-nav-open { overflow: hidden; }
+
+	body.ava-nav-open::before {
+		content: "";
+		position: fixed;
+		inset: 0;
+		background: rgba(15, 23, 42, 0.45);
+		z-index: 150;
+	}
+}
+
+@media (max-width: 600px) {
+	.ava-topbar__inner {
+		justify-content: center;
+		text-align: center;
+	}
+
+	.ava-entry { padding: 1.25rem 1rem; }
+	.ava-hero__actions .ava-button { flex: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   ۱۴. ترجیحات کاربر
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   ۱۵. هم‌ترازی بلوک‌های وردپرس
+   -------------------------------------------------------------------------- */
+.alignwide {
+	max-width: var(--ava-container);
+	margin-inline: auto;
+}
+
+.alignfull {
+	max-width: 100vw;
+	margin-inline: calc(50% - 50vw);
+}
+
+.aligncenter { margin-inline: auto; }
+
+.wp-block-image figcaption,
+.wp-caption-text {
+	margin-top: 0.5rem;
+	color: var(--ava-muted);
+	font-size: 0.85rem;
+	text-align: center;
+}
+
+.wp-block-button__link {
+	border-radius: var(--ava-radius-sm);
+}
+
+.sticky .ava-card__title::before {
+	content: "📌";
+	margin-inline-end: 0.35rem;
+}

@@ -1,0 +1,796 @@
+/* ==========================================================================
+   Ava Shop — استایل ووکامرس
+   این فایل بعد از استایل‌های خود ووکامرس بارگذاری می‌شود و ظاهر
+   فروشگاه را با زبان طراحی قالب هماهنگ می‌کند.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   ۱. نوار مزیت‌ها و سرصفحه فروشگاه
+   -------------------------------------------------------------------------- */
+.ava-notice-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 2rem;
+	justify-content: center;
+	margin-bottom: 1.75rem;
+	padding: 0.85rem 1.25rem;
+	border-radius: var(--ava-radius);
+	background: var(--ava-accent-soft);
+	color: var(--ava-accent-dark);
+	font-size: 0.88rem;
+	font-weight: 600;
+}
+
+.ava-notice-bar span::before {
+	content: "◆";
+	margin-inline-end: 0.4rem;
+	font-size: 0.6rem;
+	vertical-align: middle;
+	opacity: 0.6;
+}
+
+.woocommerce-products-header { margin-bottom: 1.5rem; }
+
+.woocommerce-products-header__title,
+.woocommerce-products-header .page-title {
+	margin: 0 0 0.4rem;
+	font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
+}
+
+.term-description {
+	color: var(--ava-muted);
+	font-size: 0.95rem;
+}
+
+/* نوار مرتب‌سازی */
+.woocommerce .woocommerce-result-count {
+	margin: 0 0 1rem;
+	color: var(--ava-muted);
+	font-size: 0.88rem;
+}
+
+.woocommerce .woocommerce-ordering {
+	margin: 0 0 1rem;
+}
+
+.woocommerce .woocommerce-ordering select {
+	width: auto;
+	min-width: 200px;
+	padding: 0.55rem 0.9rem;
+	font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   ۲. شبکه و کارت محصول
+   -------------------------------------------------------------------------- */
+.woocommerce ul.products {
+	display: grid;
+	gap: var(--ava-gap);
+	margin: 0 0 2rem;
+	padding: 0;
+	list-style: none;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 700px) {
+	.woocommerce ul.products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+	.woocommerce ul.products.columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.woocommerce ul.products::before,
+.woocommerce ul.products::after { content: none; }
+
+.woocommerce ul.products li.product {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 0 1rem;
+	float: none !important;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+	text-align: start;
+	transition: box-shadow var(--ava-transition), transform var(--ava-transition);
+}
+
+.woocommerce ul.products li.product:hover {
+	box-shadow: var(--ava-shadow);
+	transform: translateY(-2px);
+}
+
+.woocommerce ul.products li.product a img {
+	margin: 0 0 0.9rem;
+	aspect-ratio: 1 / 1;
+	width: 100%;
+	height: auto;
+	object-fit: cover;
+	background: var(--ava-surface-2);
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title,
+.woocommerce ul.products li.product h2 {
+	margin: 0 0 0.35rem;
+	padding: 0 1rem;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.55;
+	color: var(--ava-ink);
+}
+
+.woocommerce ul.products li.product .price {
+	display: block;
+	margin: auto 0 0.65rem;
+	padding: 0 1rem;
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: var(--ava-ink);
+}
+
+.woocommerce ul.products li.product .star-rating {
+	margin: 0 1rem 0.5rem;
+	font-size: 0.8rem;
+}
+
+.woocommerce ul.products li.product .button,
+.woocommerce ul.products li.product .added_to_cart {
+	margin: 0 1rem;
+	width: calc(100% - 2rem);
+	justify-content: center;
+}
+
+.woocommerce ul.products li.product .added_to_cart {
+	display: block;
+	margin-top: 0.5rem;
+	text-align: center;
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+/* برچسب حراج */
+.woocommerce span.onsale,
+.woocommerce ul.products li.product .onsale {
+	position: absolute;
+	top: 0.75rem;
+	inset-inline-start: 0.75rem;
+	inset-inline-end: auto;
+	min-width: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 0.25rem 0.7rem;
+	border-radius: var(--ava-pill);
+	background: var(--ava-sale);
+	color: #fff;
+	font-size: 0.78rem;
+	font-weight: 700;
+	line-height: 1.6;
+	z-index: 2;
+}
+
+/* نشان ناموجود */
+.ava-badge--out {
+	position: absolute;
+	top: 0.75rem;
+	inset-inline-end: 0.75rem;
+	padding: 0.25rem 0.7rem;
+	border-radius: var(--ava-pill);
+	background: rgba(20, 22, 26, 0.82);
+	color: #fff;
+	font-size: 0.75rem;
+	font-weight: 600;
+	z-index: 2;
+}
+
+/* قیمت */
+.woocommerce-Price-amount { font-weight: 700; white-space: nowrap; }
+
+.woocommerce del,
+.woocommerce del .woocommerce-Price-amount {
+	color: var(--ava-muted);
+	font-weight: 400;
+	opacity: 0.75;
+}
+
+.woocommerce ins,
+.woocommerce ins .woocommerce-Price-amount {
+	color: var(--ava-sale);
+	text-decoration: none;
+}
+
+.woocommerce .price small,
+.woocommerce .woocommerce-price-suffix {
+	color: var(--ava-muted);
+	font-size: 0.8rem;
+	font-weight: 400;
+}
+
+/* --------------------------------------------------------------------------
+   ۳. صفحه محصول
+   -------------------------------------------------------------------------- */
+.woocommerce div.product {
+	display: grid;
+	gap: clamp(1.5rem, 3vw, 2.5rem);
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+	.woocommerce div.product {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: start;
+	}
+}
+
+.woocommerce div.product .woocommerce-product-gallery {
+	position: relative;
+	width: 100% !important;
+	float: none !important;
+}
+
+.woocommerce div.product .woocommerce-product-gallery__wrapper {
+	margin: 0;
+	border-radius: var(--ava-radius);
+	overflow: hidden;
+	background: var(--ava-surface);
+}
+
+.woocommerce div.product .flex-control-thumbs {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 0.5rem;
+	margin: 0.75rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.woocommerce div.product .flex-control-thumbs li {
+	width: 100%;
+	margin: 0;
+	float: none;
+}
+
+.woocommerce div.product .flex-control-thumbs img {
+	border-radius: var(--ava-radius-sm);
+	opacity: 0.7;
+	cursor: pointer;
+}
+
+.woocommerce div.product .flex-control-thumbs img.flex-active,
+.woocommerce div.product .flex-control-thumbs img:hover { opacity: 1; }
+
+.woocommerce div.product .summary {
+	margin: 0 !important;
+	float: none !important;
+	width: 100% !important;
+}
+
+.woocommerce div.product .product_title {
+	margin: 0 0 0.75rem;
+	font-size: clamp(1.4rem, 1.2rem + 1.2vw, 2rem);
+}
+
+.woocommerce div.product p.price,
+.woocommerce div.product span.price {
+	margin: 0 0 1rem;
+	font-size: 1.5rem;
+	color: var(--ava-ink);
+}
+
+.woocommerce div.product .woocommerce-product-details__short-description {
+	color: var(--ava-muted);
+	font-size: 0.96rem;
+}
+
+.woocommerce div.product .stock {
+	font-size: 0.88rem;
+	font-weight: 600;
+}
+
+.woocommerce div.product .in-stock { color: var(--ava-success); }
+.woocommerce div.product .out-of-stock { color: var(--ava-sale); }
+
+/* فرم افزودن به سبد */
+.woocommerce div.product form.cart {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 1.25rem 0;
+}
+
+.woocommerce div.product form.cart .quantity {
+	display: flex;
+	align-items: stretch;
+}
+
+.woocommerce .quantity {
+	position: relative;
+	display: inline-flex;
+	align-items: stretch;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius-sm);
+	overflow: hidden;
+	background: #fff;
+}
+
+.woocommerce .quantity input[type="number"] {
+	width: 68px;
+	border: 0;
+	border-radius: 0;
+	text-align: center;
+	font-weight: 600;
+	-moz-appearance: textfield;
+}
+
+.woocommerce .quantity input[type="number"]::-webkit-outer-spin-button,
+.woocommerce .quantity input[type="number"]::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.woocommerce .quantity .ava-qty {
+	width: 38px;
+	border: 0;
+	background: var(--ava-surface);
+	color: var(--ava-ink);
+	font-size: 1.1rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.woocommerce .quantity .ava-qty:hover { background: var(--ava-accent-soft); color: var(--ava-accent); }
+
+.woocommerce div.product form.cart .button {
+	padding: 0.85rem 2rem;
+	font-size: 1rem;
+	border-radius: var(--ava-radius-sm);
+}
+
+.woocommerce div.product form.cart .variations {
+	margin-bottom: 1rem;
+	border: 0;
+}
+
+.woocommerce div.product form.cart .variations td,
+.woocommerce div.product form.cart .variations th {
+	border: 0;
+	padding: 0.35rem 0;
+}
+
+.woocommerce div.product form.cart .variations select {
+	min-width: 220px;
+}
+
+/* نشان‌های اعتماد */
+.ava-trust {
+	display: grid;
+	gap: 0.75rem;
+	margin: 1.5rem 0;
+	padding: 1rem;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+	background: var(--ava-surface);
+	list-style: none;
+}
+
+@media (min-width: 600px) {
+	.ava-trust { grid-template-columns: repeat(3, 1fr); }
+}
+
+.ava-trust__item { display: flex; flex-direction: column; gap: 0.15rem; }
+
+.ava-trust__title { font-weight: 600; font-size: 0.92rem; }
+.ava-trust__text { color: var(--ava-muted); font-size: 0.82rem; }
+
+/* فراداده محصول */
+.woocommerce div.product .product_meta {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--ava-border);
+	color: var(--ava-muted);
+	font-size: 0.85rem;
+}
+
+.woocommerce div.product .product_meta a { color: var(--ava-ink); }
+.woocommerce div.product .product_meta a:hover { color: var(--ava-accent); }
+
+/* تب‌ها */
+.woocommerce div.product .woocommerce-tabs {
+	grid-column: 1 / -1;
+	margin-top: 2.5rem;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0 0 1.5rem;
+	padding: 0;
+	border-bottom: 1px solid var(--ava-border);
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs::before { content: none; }
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li {
+	margin: 0 0 -1px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	border-radius: 0;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li::before,
+.woocommerce div.product .woocommerce-tabs ul.tabs li::after { content: none; }
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li a {
+	padding: 0.7rem 1.1rem;
+	border-bottom: 2px solid transparent;
+	color: var(--ava-muted);
+	font-weight: 600;
+	font-size: 0.95rem;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active a {
+	border-bottom-color: var(--ava-accent);
+	color: var(--ava-accent);
+}
+
+.woocommerce div.product .woocommerce-tabs .panel {
+	margin: 0;
+	padding: 0;
+}
+
+/* محصولات مشابه */
+.woocommerce .related.products,
+.woocommerce .upsells.products {
+	margin-top: 3rem;
+}
+
+.woocommerce .related.products > h2,
+.woocommerce .upsells.products > h2 {
+	margin-bottom: 1.5rem;
+	font-size: clamp(1.3rem, 1.1rem + 1vw, 1.8rem);
+}
+
+/* --------------------------------------------------------------------------
+   ۴. سبد خرید و تسویه حساب
+   -------------------------------------------------------------------------- */
+.woocommerce-cart .woocommerce,
+.woocommerce-checkout .woocommerce,
+.woocommerce-account .woocommerce {
+	max-width: 100%;
+}
+
+.woocommerce table.shop_table {
+	margin-bottom: 1.5rem;
+	border: 1px solid var(--ava-border);
+	border-collapse: separate;
+	border-spacing: 0;
+	border-radius: var(--ava-radius);
+	overflow: hidden;
+}
+
+.woocommerce table.shop_table th {
+	padding: 0.85rem 1rem;
+	background: var(--ava-surface);
+	font-size: 0.9rem;
+}
+
+.woocommerce table.shop_table td {
+	padding: 1rem;
+	border-top: 1px solid var(--ava-border);
+	vertical-align: middle;
+}
+
+.woocommerce table.cart img {
+	width: 72px;
+	border-radius: var(--ava-radius-sm);
+}
+
+.woocommerce table.cart .product-name a {
+	font-weight: 600;
+	color: var(--ava-ink);
+}
+
+.woocommerce a.remove {
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--ava-surface-2);
+	color: var(--ava-muted) !important;
+	font-size: 1rem;
+	line-height: 1;
+}
+
+.woocommerce a.remove:hover { background: var(--ava-sale); color: #fff !important; }
+
+.woocommerce .cart_totals,
+.woocommerce .cart-collaterals .cart_totals {
+	float: none;
+	width: 100%;
+	max-width: 480px;
+	margin-inline-start: auto;
+}
+
+.woocommerce .cart-collaterals {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem;
+	justify-content: space-between;
+}
+
+.woocommerce .cart-collaterals .cross-sells,
+.woocommerce .cart-collaterals .cart_totals { float: none; }
+
+.woocommerce .cart_totals h2,
+.woocommerce .cross-sells h2 {
+	font-size: 1.2rem;
+	margin-bottom: 1rem;
+}
+
+.woocommerce .coupon {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.woocommerce .coupon .input-text {
+	max-width: 220px;
+}
+
+.woocommerce .actions .button { margin-top: 0.5rem; }
+
+.woocommerce .wc-proceed-to-checkout a.checkout-button {
+	display: flex;
+	justify-content: center;
+	padding: 1rem 1.5rem;
+	font-size: 1.02rem;
+}
+
+/* کوپن، پیام‌ها و اعلان‌ها */
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error,
+.woocommerce-notices-wrapper .woocommerce-message {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--ava-border);
+	border-inline-start: 4px solid var(--ava-accent);
+	border-radius: var(--ava-radius-sm);
+	background: var(--ava-surface);
+	color: var(--ava-ink);
+	list-style: none;
+}
+
+.woocommerce-message { border-inline-start-color: var(--ava-success); }
+.woocommerce-error { border-inline-start-color: var(--ava-sale); }
+.woocommerce-info { border-inline-start-color: var(--ava-accent); }
+
+.woocommerce-message::before,
+.woocommerce-info::before,
+.woocommerce-error::before { display: none; }
+
+.woocommerce-message .button,
+.woocommerce-info .button {
+	margin-inline-start: auto;
+	padding: 0.55rem 1.1rem;
+	font-size: 0.88rem;
+}
+
+/* تسویه حساب */
+.woocommerce form .form-row {
+	margin-bottom: 1rem;
+	padding: 0;
+}
+
+.woocommerce form .form-row label {
+	font-size: 0.92rem;
+}
+
+.woocommerce form.checkout {
+	display: grid;
+	gap: 2rem;
+}
+
+@media (min-width: 900px) {
+	.woocommerce form.checkout {
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+		align-items: start;
+	}
+
+	.woocommerce form.checkout #customer_details,
+	.woocommerce form.checkout #order_review_heading,
+	.woocommerce form.checkout #order_review {
+		width: 100%;
+		float: none;
+	}
+}
+
+#order_review {
+	padding: 1.25rem;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+	background: var(--ava-surface);
+}
+
+.woocommerce-checkout #payment {
+	background: transparent;
+	border-radius: var(--ava-radius-sm);
+}
+
+.woocommerce-checkout #payment ul.payment_methods {
+	padding: 0;
+	border: 0;
+}
+
+.woocommerce-checkout #payment div.payment_box {
+	background: #fff;
+	border-radius: var(--ava-radius-sm);
+	font-size: 0.9rem;
+}
+
+.woocommerce-checkout #payment div.payment_box::before { display: none; }
+
+.woocommerce-checkout #place_order {
+	width: 100%;
+	padding: 1rem;
+	font-size: 1.02rem;
+}
+
+/* حساب کاربری */
+.woocommerce-account .woocommerce {
+	display: grid;
+	gap: 2rem;
+}
+
+@media (min-width: 800px) {
+	.woocommerce-account .woocommerce {
+		grid-template-columns: 240px minmax(0, 1fr);
+		align-items: start;
+	}
+
+	.woocommerce-account .woocommerce-MyAccount-content { width: 100%; float: none; }
+}
+
+.woocommerce-MyAccount-navigation ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+	overflow: hidden;
+}
+
+.woocommerce-MyAccount-navigation li a {
+	display: block;
+	padding: 0.75rem 1rem;
+	border-bottom: 1px solid var(--ava-border);
+	color: var(--ava-ink);
+	font-size: 0.93rem;
+}
+
+.woocommerce-MyAccount-navigation li:last-child a { border-bottom: 0; }
+
+.woocommerce-MyAccount-navigation li.is-active a,
+.woocommerce-MyAccount-navigation li a:hover {
+	background: var(--ava-accent-soft);
+	color: var(--ava-accent);
+	font-weight: 600;
+}
+
+.woocommerce-form-login,
+.woocommerce-form-register,
+.woocommerce-ResetPassword {
+	max-width: 520px;
+	padding: 1.75rem;
+	border: 1px solid var(--ava-border);
+	border-radius: var(--ava-radius);
+	background: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   ۵. ابزارک‌های ووکامرس
+   -------------------------------------------------------------------------- */
+.widget_price_filter .price_slider_wrapper .ui-slider {
+	height: 6px;
+	margin: 1rem 0 1.5rem;
+	border: 0;
+	border-radius: var(--ava-pill);
+	background: var(--ava-surface-2);
+}
+
+.widget_price_filter .ui-slider .ui-slider-range {
+	background: var(--ava-accent);
+}
+
+.widget_price_filter .ui-slider .ui-slider-handle {
+	top: -5px;
+	width: 16px;
+	height: 16px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: var(--ava-accent);
+	box-shadow: var(--ava-shadow-sm);
+}
+
+.widget_price_filter .price_slider_amount .button {
+	padding: 0.5rem 1rem;
+	font-size: 0.85rem;
+}
+
+.widget_price_filter .price_label {
+	color: var(--ava-muted);
+	font-size: 0.85rem;
+}
+
+.woocommerce ul.product_list_widget li {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+	padding: 0.6rem 0;
+	border-bottom: 1px solid var(--ava-border);
+}
+
+.woocommerce ul.product_list_widget li:last-child { border-bottom: 0; }
+
+.woocommerce ul.product_list_widget li img {
+	width: 56px;
+	height: 56px;
+	border-radius: var(--ava-radius-sm);
+	object-fit: cover;
+	float: none;
+	margin: 0;
+}
+
+.woocommerce ul.product_list_widget li .product-title {
+	display: block;
+	font-size: 0.92rem;
+	font-weight: 600;
+}
+
+.widget_product_search .search-field { margin-bottom: 0.5rem; }
+
+.widget_product_categories ul li,
+.widget_layered_nav ul li {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   ۶. فهرست‌های ووکامرس در محتوای متنی
+   -------------------------------------------------------------------------- */
+.woocommerce .woocommerce-breadcrumb { display: none; }
+
+.woocommerce nav.woocommerce-pagination { margin-top: 2rem; }
+
+.woocommerce nav.woocommerce-pagination ul {
+	border: 0;
+}
+
+.woocommerce nav.woocommerce-pagination ul li {
+	border: 0;
+	margin: 0;
+	overflow: visible;
+}
+
+/* پیام «هیچ محصولی یافت نشد» */
+.woocommerce-no-products-found {
+	padding: 2rem;
+	border: 1px dashed var(--ava-border);
+	border-radius: var(--ava-radius);
+	text-align: center;
+	color: var(--ava-muted);
+}

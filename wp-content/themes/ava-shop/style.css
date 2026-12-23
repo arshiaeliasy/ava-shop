@@ -1,0 +1,43 @@
+/*
+Theme Name: Ava Shop
+Theme URI: https://github.com/ava-shop/ava-shop
+Author: Ava Shop
+Author URI: https://github.com/ava-shop
+Description: قالب سبک و مینیمال فروشگاهی وردپرس با پشتیبانی کامل ووکامرس، راست‌به‌چپ (RTL) و دوزبانه فارسی/انگلیسی. Ava Shop is a minimal, fast, WooCommerce-ready WordPress theme with full RTL and bilingual (Persian/English) support.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ava-shop
+Tags: e-commerce, blog, right-sidebar, custom-logo, custom-menu, custom-colors, featured-images, translation-ready, rtl-language-support, block-styles, wide-blocks, sticky-post, theme-options
+
+Ava Shop is distributed under the terms of the GNU GPL v2 or later.
+
+استایل‌های اصلی قالب در assets/css/theme.css قرار دارند و از طریق functions.php بارگذاری می‌شوند.
+Main styles live in assets/css/theme.css and are enqueued from inc/enqueue.php.
+*/
+
+/* ---------------------------------------------------------------
+   حداقل استایل پایه؛ در صورت خطا در بارگذاری فایل اصلی CSS،
+   خوانایی متن حفظ می‌شود.
+   Minimal fallback layer, in case the main stylesheet fails to load.
+   --------------------------------------------------------------- */
+
+body {
+	background-color: #ffffff;
+	color: #14161a;
+	font-family: Vazirmatn, "Segoe UI", Tahoma, sans-serif;
+	line-height: 1.8;
+	margin: 0;
+}
+
+a {
+	color: #2563eb;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}

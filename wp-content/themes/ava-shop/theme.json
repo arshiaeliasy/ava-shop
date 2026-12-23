@@ -1,0 +1,131 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1200px"
+		},
+		"color": {
+			"custom": true,
+			"customDuotone": false,
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "base", "color": "#ffffff", "name": "سفید / Base" },
+				{ "slug": "surface", "color": "#f6f7f9", "name": "سطح / Surface" },
+				{ "slug": "border", "color": "#e6e8ec", "name": "خط و مرز / Border" },
+				{ "slug": "muted", "color": "#5c6470", "name": "متن کم‌رنگ / Muted" },
+				{ "slug": "ink", "color": "#14161a", "name": "متن اصلی / Ink" },
+				{ "slug": "accent", "color": "#2563eb", "name": "رنگ تأکیدی / Accent" },
+				{ "slug": "accent-soft", "color": "#eef3ff", "name": "تأکیدی ملایم / Accent soft" },
+				{ "slug": "success", "color": "#12805c", "name": "موفقیت / Success" },
+				{ "slug": "sale", "color": "#d92d20", "name": "حراج / Sale" }
+			]
+		},
+		"typography": {
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "vazirmatn",
+					"name": "Vazirmatn",
+					"fontFamily": "Vazirmatn, \"Segoe UI\", Tahoma, system-ui, sans-serif"
+				},
+				{
+					"slug": "system",
+					"name": "System",
+					"fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "size": "0.875rem", "name": "کوچک / Small" },
+				{ "slug": "base", "size": "1rem", "name": "پایه / Base", "fluid": false },
+				{ "slug": "medium", "size": "1.25rem", "name": "متوسط / Medium" },
+				{ "slug": "large", "size": "clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem)", "name": "بزرگ / Large" },
+				{ "slug": "x-large", "size": "clamp(2rem, 1.4rem + 2.6vw, 3.2rem)", "name": "خیلی بزرگ / Extra large" }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "em", "rem", "%", "vw", "vh" ],
+			"spacingScale": {
+				"steps": 0
+			},
+			"spacingSizes": [
+				{ "slug": "20", "size": "0.5rem", "name": "۲ / 20" },
+				{ "slug": "30", "size": "1rem", "name": "۳ / 30" },
+				{ "slug": "40", "size": "1.5rem", "name": "۴ / 40" },
+				{ "slug": "50", "size": "2.5rem", "name": "۵ / 50" },
+				{ "slug": "60", "size": "4rem", "name": "۶ / 60" }
+			]
+		},
+		"custom": {
+			"radius": {
+				"sm": "8px",
+				"md": "14px",
+				"lg": "22px",
+				"pill": "999px"
+			},
+			"shadow": {
+				"sm": "0 1px 2px rgba(16, 24, 40, 0.06)",
+				"md": "0 8px 24px rgba(16, 24, 40, 0.08)",
+				"lg": "0 24px 60px rgba(16, 24, 40, 0.12)"
+			},
+			"container": "1200px"
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--base)",
+			"text": "var(--wp--preset--color--ink)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--vazirmatn)",
+			"fontSize": "var(--wp--preset--font-size--base)",
+			"lineHeight": "1.85"
+		},
+		"spacing": {
+			"blockGap": "1.5rem"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var(--wp--preset--color--accent)" },
+				"typography": { "textDecoration": "none" },
+				":hover": { "typography": { "textDecoration": "underline" } }
+			},
+			"heading": {
+				"typography": {
+					"fontWeight": "700",
+					"lineHeight": "1.35"
+				},
+				"color": { "text": "var(--wp--preset--color--ink)" }
+			},
+			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--x-large)" } },
+			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--large)" } },
+			"h3": { "typography": { "fontSize": "var(--wp--preset--font-size--medium)" } },
+			"button": {
+				"border": { "radius": "10px" },
+				"color": {
+					"background": "var(--wp--preset--color--accent)",
+					"text": "var(--wp--preset--color--base)"
+				},
+				"typography": { "fontWeight": "600" },
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--ink)",
+						"text": "var(--wp--preset--color--base)"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/quote": {
+				"border": {
+					"left": { "color": "var(--wp--preset--color--accent)", "width": "3px", "style": "solid" }
+				},
+				"spacing": { "padding": { "left": "1.25rem" } }
+			}
+		}
+	}
+}

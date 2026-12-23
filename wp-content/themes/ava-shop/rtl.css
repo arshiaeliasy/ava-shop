@@ -1,0 +1,36 @@
+/*
+   Ava Shop — RTL overrides.
+   قالب با ویژگی‌های منطقی CSS (margin-inline-start و ...) نوشته شده است،
+   بنابراین بیشتر استایل‌ها بدون تغییر در RTL درست کار می‌کنند.
+   این فایل فقط موارد استثنا را اصلاح می‌کند.
+
+   The theme uses CSS logical properties, so RTL mostly works out of the box.
+   This file only fixes the few physical-direction leftovers.
+   وردپرس این فایل را به‌صورت خودکار در سایت‌های راست‌به‌چپ بارگذاری می‌کند.
+*/
+
+.ava-site-header .ava-header-inner {
+	/* در RTL، لوگو سمت راست و اکشن‌ها سمت چپ قرار می‌گیرند. */
+	direction: rtl;
+}
+
+.ava-search-form .ava-search-submit svg,
+.ava-cart-link svg {
+	transform: scaleX(-1);
+}
+
+.ava-product-card .onsale,
+.ava-single-product .onsale {
+	left: auto;
+	inset-inline-start: 0.75rem;
+}
+
+.woocommerce .quantity input[type="number"] {
+	direction: ltr;
+	text-align: center;
+}
+
+.ava-hero__media {
+	/* آینه‌کردن تصویر هیرو در حالت راست‌به‌چپ */
+	transform: scaleX(-1);
+}

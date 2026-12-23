@@ -1,0 +1,376 @@
+/**
+ * Ava Shop — المان‌های سه‌بعدی.
+ *
+ * ویترین حلقه‌ای محصولات، کارت‌های چرخان (tilt) و عمق پارالاکس قهرمان.
+ * همه‌چیز روی CSS 3D سوار است و در حالت «کاهش حرکت» یا روی صفحه‌های کوچک
+ * به چیدمان سادهٔ شبکه/اسکرول افقی برمی‌گردد.
+ *
+ * @package Ava_Shop
+ */
+
+/* ---------------------------------------------------------------
+   1) متغیرهای صحنه
+   --------------------------------------------------------------- */
+.ava-showcase,
+.ava-hero__media,
+.ava-tilt {
+	--ava-3d-perspective: 1100px;
+	--ava-3d-radius: 240px;
+	--ava-3d-angle: 0deg;
+	--ava-3d-item-w: 240px;
+}
+
+/* ---------------------------------------------------------------
+   2) ویترین حلقه‌ای
+   --------------------------------------------------------------- */
+.ava-showcase {
+	position: relative;
+	margin-top: 2rem;
+}
+
+.ava-showcase__viewport {
+	position: relative;
+	padding: 2.5rem 0 1rem;
+	overflow: hidden;
+	border: 1px solid var(--ava-border);
+	border-radius: 22px;
+	background:
+		radial-gradient(circle at 50% 0%, rgba(var(--ava-accent-rgb), 0.12), transparent 62%),
+		var(--ava-surface);
+}
+
+.ava-showcase__viewport::before,
+.ava-showcase__viewport::after {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 14%;
+	z-index: 3;
+	content: "";
+	pointer-events: none;
+}
+
+.ava-showcase__viewport::before {
+	inset-inline-start: 0;
+	background: linear-gradient(to var(--ava-3d-fade-dir, right), var(--ava-surface), transparent);
+}
+
+.ava-showcase__viewport::after {
+	inset-inline-end: 0;
+	background: linear-gradient(to var(--ava-3d-fade-dir, right), transparent, var(--ava-surface));
+}
+
+.ava-showcase__hint {
+	margin: 0 0 1.25rem;
+	color: var(--ava-muted);
+	font-size: 0.8125rem;
+	text-align: center;
+}
+
+.ava-showcase__stage {
+	position: relative;
+	perspective: var(--ava-3d-perspective);
+	perspective-origin: 50% 45%;
+	transform-style: preserve-3d;
+	touch-action: pan-y;
+	cursor: grab;
+}
+
+.ava-showcase__stage:active { cursor: grabbing; }
+
+.ava-showcase__ring {
+	position: relative;
+	height: 340px;
+	margin: 0 auto;
+	transform: rotateX(-6deg) rotateY(var(--ava-3d-angle));
+	transform-style: preserve-3d;
+	will-change: transform;
+}
+
+.ava-showcase__item {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: var(--ava-3d-item-w);
+	margin-inline-start: calc(var(--ava-3d-item-w) / -2);
+	transform-style: preserve-3d;
+	transform:
+		translateY(-50%)
+		rotateY(var(--ava-3d-item-angle, 0deg))
+		translateZ(var(--ava-3d-radius));
+	filter: brightness(var(--ava-3d-shade, 1));
+	opacity: var(--ava-3d-fade, 1);
+	transition: opacity 220ms ease, filter 220ms ease;
+}
+
+.ava-showcase__item[data-ava-3d-active="1"] .ava-showcase__card {
+	border-color: rgba(var(--ava-accent-rgb), 0.45);
+	box-shadow: 0 26px 48px -22px rgba(20, 22, 26, 0.42);
+}
+
+.ava-showcase__card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--ava-border);
+	border-radius: 18px;
+	background: var(--ava-base);
+	box-shadow: 0 16px 32px -22px rgba(20, 22, 26, 0.34);
+	text-decoration: none;
+	transform-style: preserve-3d;
+	transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.ava-showcase__card:hover { transform: translateZ(26px); }
+
+.ava-showcase__media {
+	position: relative;
+	display: block;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	background: var(--ava-surface-2);
+}
+
+.ava-showcase__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ava-showcase__blank {
+	display: block;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(140deg, var(--ava-surface-2), var(--ava-surface));
+}
+
+.ava-showcase__glare {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		115deg,
+		transparent 34%,
+		rgba(255, 255, 255, 0.55) 48%,
+		transparent 62%
+	);
+	opacity: 0;
+	transform: translate3d(-40%, 0, 0);
+	pointer-events: none;
+	transition: opacity 220ms ease;
+}
+
+.ava-showcase__card:hover .ava-showcase__glare {
+	opacity: 0.85;
+	animation: ava-glare-sweep 900ms ease forwards;
+}
+
+@keyframes ava-glare-sweep {
+	from { transform: translate3d(-40%, 0, 0); }
+	to   { transform: translate3d(40%, 0, 0); }
+}
+
+.ava-showcase__body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	padding: 0.875rem 1rem 1.125rem;
+	transform: translateZ(18px);
+}
+
+.ava-showcase__name {
+	display: -webkit-box;
+	overflow: hidden;
+	color: var(--ava-ink);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.5;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.ava-showcase__price {
+	color: var(--ava-accent);
+	font-size: 0.9375rem;
+	font-weight: 700;
+}
+
+.ava-showcase__price del { color: var(--ava-muted); font-weight: 400; }
+.ava-showcase__price ins { text-decoration: none; }
+
+/* کنترل‌ها */
+.ava-showcase__controls {
+	position: relative;
+	z-index: 4;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-top: 1.25rem;
+}
+
+.ava-showcase__nav {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border: 1px solid var(--ava-border);
+	border-radius: 999px;
+	background: var(--ava-base);
+	color: var(--ava-ink);
+	font-size: 1.375rem;
+	line-height: 1;
+	cursor: pointer;
+	transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.ava-showcase__nav:hover,
+.ava-showcase__nav:focus-visible {
+	border-color: var(--ava-accent);
+	background: var(--ava-accent);
+	color: #fff;
+}
+
+.ava-showcase__toggle {
+	min-height: 2.75rem;
+	padding: 0 1.125rem;
+	border: 1px solid var(--ava-border);
+	border-radius: 999px;
+	background: var(--ava-base);
+	color: var(--ava-muted);
+	font-size: 0.8125rem;
+	cursor: pointer;
+	transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.ava-showcase__toggle[aria-pressed="true"] {
+	border-color: var(--ava-accent);
+	background: rgba(var(--ava-accent-rgb), 0.08);
+	color: var(--ava-accent);
+}
+
+/* بازتاب کف صحنه */
+.ava-showcase__viewport::after { backdrop-filter: none; }
+
+.ava-showcase__stage::after {
+	position: absolute;
+	right: 12%;
+	bottom: -1.5rem;
+	left: 12%;
+	height: 3rem;
+	border-radius: 50%;
+	background: radial-gradient(ellipse at center, rgba(20, 22, 26, 0.16), transparent 70%);
+	content: "";
+	pointer-events: none;
+}
+
+/* ---------------------------------------------------------------
+   3) کارت‌های چرخان (tilt)
+   --------------------------------------------------------------- */
+.ava-tilt {
+	position: relative;
+	transform:
+		perspective(var(--ava-3d-perspective))
+		rotateX(var(--ava-tilt-y, 0deg))
+		rotateY(var(--ava-tilt-x, 0deg));
+	transform-style: preserve-3d;
+	transition: transform 260ms ease, box-shadow 260ms ease;
+	will-change: transform;
+}
+
+.ava-tilt--active { transition: transform 60ms linear; }
+
+.ava-tilt--active .ava-tilt__pop {
+	transform: translateZ(22px);
+}
+
+.ava-hero__media.ava-tilt--active .ava-tilt__pop {
+	transform: translateZ(30px);
+}
+
+.ava-tilt__pop { transition: transform 260ms ease; }
+
+/* ---------------------------------------------------------------
+   4) بازگشت کاهش‌حرکت: چیدمان ساده
+   --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.ava-showcase__stage {
+		perspective: none;
+		cursor: default;
+		touch-action: auto;
+	}
+
+	.ava-showcase__ring {
+		display: grid;
+		height: auto;
+		grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+		gap: 1rem;
+		transform: none !important;
+		transform-style: flat;
+	}
+
+	.ava-showcase__item {
+		position: static;
+		width: auto;
+		margin: 0;
+		transform: none !important;
+		opacity: 1 !important;
+		filter: none !important;
+		transform-style: flat;
+	}
+
+	.ava-showcase__card,
+	.ava-showcase__body,
+	.ava-showcase__glare { transform: none !important; }
+
+	.ava-showcase__stage::after,
+	.ava-showcase__controls,
+	.ava-showcase__hint { display: none; }
+
+	.ava-tilt { transform: none; }
+}
+
+/* ---------------------------------------------------------------
+   5) صفحه‌های کوچک: نوار اسکرول افقی
+   --------------------------------------------------------------- */
+@media (max-width: 780px) {
+	.ava-showcase__stage {
+		perspective: none;
+		cursor: default;
+		touch-action: auto;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.ava-showcase__ring {
+		display: flex;
+		height: auto;
+		gap: 1rem;
+		width: max-content;
+		padding: 0 1rem 1rem;
+		transform: none !important;
+		transform-style: flat;
+	}
+
+	.ava-showcase__item {
+		position: static;
+		flex: 0 0 min(70vw, 240px);
+		width: auto;
+		margin: 0;
+		scroll-snap-align: center;
+		transform: none !important;
+		opacity: 1 !important;
+		filter: none !important;
+		transform-style: flat;
+	}
+
+	.ava-showcase__card,
+	.ava-showcase__body { transform: none !important; }
+
+	.ava-showcase__stage::after,
+	.ava-showcase__controls,
+	.ava-showcase__hint { display: none; }
+
+	.ava-showcase__viewport { padding-bottom: 0.5rem; }
+}
